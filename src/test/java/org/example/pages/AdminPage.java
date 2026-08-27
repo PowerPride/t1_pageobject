@@ -1,0 +1,92 @@
+package org.example.pages;
+
+import org.example.asserts.AdminPageAssert;
+import org.example.config.TestConfig;
+
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+import com.codeborne.selenide.SelenideElement;
+
+public class AdminPage {
+
+    private final SelenideElement nameInput
+            = $("#n-name");
+
+    private final SelenideElement priceInput
+            = $("#n-price");
+
+    private final SelenideElement addButton
+            = $("#add-btn");
+
+    private final SelenideElement toast
+            = $("#toast-container");
+
+    public AdminPage openPage() {
+        open(TestConfig.get("base.url") + "/admin");
+        return this;
+    }
+
+    public AdminPage enterName(String name) {
+        nameInput.clear();
+        nameInput.sendKeys(name);
+        return this;
+    }
+
+    public AdminPage enterPrice(String price) {
+        priceInput.clear();
+        priceInput.sendKeys(price);
+        return this;
+    }
+
+    public AdminPage clickAdd() {
+        addButton.click();
+        return this;
+    }
+
+    public AdminPage addProduct(String name, String price) {
+        enterName(name);
+        enterPrice(price);
+        clickAdd();
+        return this;
+    }
+
+    public String getProductId(String productName) {
+        return $("input[value='" + productName + "']")
+                .getAttribute("id")
+                .replace("nm-", "");
+    }
+
+    public AdminPage editProduct(String productId, String name, String price) {
+        $("#nm-" + productId).clear();
+        $("#nm-" + productId).sendKeys(name);
+
+        $("#pr-" + productId).clear();
+        $("#pr-" + productId).sendKeys(price);
+
+        $("button[data-action='update'][data-id='" + productId + "']")
+                .click();
+
+        return this;
+    }
+
+    public SelenideElement getNameInput() {
+        return nameInput;
+    }
+
+    public SelenideElement getPriceInput() {
+        return priceInput;
+    }
+
+    public SelenideElement getAddButton() {
+        return addButton;
+    }
+
+    public SelenideElement getToast() {
+        return toast;
+    }
+
+    public AdminPageAssert check() {
+        return new AdminPageAssert(this);
+    }
+
+}
