@@ -1,6 +1,15 @@
 package org.example.tests;
 
+import org.example.config.TestConfig;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import io.qameta.allure.Step;
+import io.qameta.allure.restassured.AllureRestAssured;
+import static io.restassured.RestAssured.given;
+import io.restassured.response.Response;
 
 public class PageObjectTests extends BaseTest {
 
@@ -115,5 +124,34 @@ public class PageObjectTests extends BaseTest {
                 .check()
                 .productNameIs(productId, updatedName)
                 .productPriceIs(productId, "70");
+    }
+
+    @Test
+    @DisplayName("Получение списка товаров по апи")
+    void getProductsApi() {
+        Response response = getProducts();
+
+        checkStatusCode(response, 200);
+        checkGoodsField(response);
+    }
+
+    @Step("Отправить GET /goods/list")
+    private Response getProducts() {
+        return given()
+                .filter(new AllureRestAssured())
+                .queryParam("page", 0)
+                .queryParam("size", 20)
+                .when()
+                .get(TestConfig.get("base.url") + "/goods/list");
+    }
+
+    @Step("Проверить код ответа")
+    private void checkStatusCode(Response response, int expectedStatus) {
+        assertEquals(expectedStatus, response.statusCode());
+    }
+
+    @Step("Проверить что ответ содержит поле goods")
+    private void checkGoodsField(Response response) {
+        assertNotNull(response.jsonPath().get("goods"));
     }
 }
