@@ -7,42 +7,49 @@ import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 import com.codeborne.selenide.SelenideElement;
 
+import io.qameta.allure.Step;
+
 public class LoginPage {
 
-    private final SelenideElement usernameInput =
-            $("#username");
+    private final SelenideElement usernameInput
+            = $("#username");
 
-    private final SelenideElement passwordInput =
-            $("#password");
+    private final SelenideElement passwordInput
+            = $("#password");
 
-    private final SelenideElement loginButton =
-            $("button[type='submit']");
+    private final SelenideElement loginButton
+            = $("button[type='submit']");
 
+    @Step("Открыть страницу авторизации")
     public LoginPage openPage() {
         open(TestConfig.get("base.url") + "/admin");
         return this;
     }
 
+    @Step("Ввести логин")
     public LoginPage enterUsername(String username) {
         usernameInput.clear();
         usernameInput.sendKeys(username);
         return this;
     }
 
-    public LoginPage enterPassword(String password) {
+    @Step("Ввести пароль")
+    public LoginPage enterPassword() {
         passwordInput.clear();
-        passwordInput.sendKeys(password);
+        passwordInput.sendKeys(TestConfig.get("admin.password"));
         return this;
     }
 
+    @Step("Нажать кнопку входа")
     public LoginPage clickLogin() {
         loginButton.click();
         return this;
     }
 
+    @Step("Авторизоваться в админке")
     public LoginPage login() {
         enterUsername(TestConfig.get("admin.username"));
-        enterPassword(TestConfig.get("admin.password"));
+        enterPassword();
         clickLogin();
         return this;
     }
