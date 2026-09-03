@@ -25,4 +25,12 @@ public class TestConfig {
     public static String get(String key) {
         return properties.getProperty(key);
     }
+
+    public static int getInt(String key) {
+        return Integer.parseInt(get(key));
+    }
+
+    public static double getDouble(String key) {
+        return Double.parseDouble(get(key));
+    }
 }

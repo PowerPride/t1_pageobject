@@ -6,3 +6,7 @@
  */
 
 rootProject.name = "t1_pageobject"
+
+include("common")
+include("api-tests")
+include("ui-tests")

@@ -7,6 +7,8 @@ import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 import com.codeborne.selenide.SelenideElement;
 
+import io.qameta.allure.Step;
+
 public class AdminPage {
 
     private final SelenideElement nameInput
@@ -21,28 +23,33 @@ public class AdminPage {
     private final SelenideElement toast
             = $("#toast-container");
 
+    @Step("Открыть страницу администрирования")
     public AdminPage openPage() {
         open(TestConfig.get("base.url") + "/admin");
         return this;
     }
 
+    @Step("Ввести название товара")
     public AdminPage enterName(String name) {
         nameInput.clear();
         nameInput.sendKeys(name);
         return this;
     }
 
+    @Step("Ввести цену товара")
     public AdminPage enterPrice(String price) {
         priceInput.clear();
         priceInput.sendKeys(price);
         return this;
     }
 
+    @Step("Нажать кнопку создания товара")
     public AdminPage clickAdd() {
         addButton.click();
         return this;
     }
 
+    @Step("Добавить товар с ценой")
     public AdminPage addProduct(String name, String price) {
         enterName(name);
         enterPrice(price);
@@ -50,12 +57,14 @@ public class AdminPage {
         return this;
     }
 
+    @Step("Получить id товара")
     public String getProductId(String productName) {
         return $("input[value='" + productName + "']")
                 .getAttribute("id")
                 .replace("nm-", "");
     }
 
+    @Step("Отредактировать товар название и цену")
     public AdminPage editProduct(String productId, String name, String price) {
         $("#nm-" + productId).clear();
         $("#nm-" + productId).sendKeys(name);
