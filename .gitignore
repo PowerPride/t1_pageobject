@@ -6,3 +6,12 @@ build
 
 # Ignore Kotlin plugin data
 .kotlin
+
+# Ignore IDE settings
+.vscode/
+
+# Ignore compiled IDE output
+bin/
+
+# Ignore generated Allure results
+allure-results/
